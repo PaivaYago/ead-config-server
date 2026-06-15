@@ -10,10 +10,19 @@ spring:
         git:
           uri: https://github.com/PaivaYago/ead-config-server-repo
 
+ead:
+  configServer:
+    username: configserver
+    password: 'ead123cs'
+  serviceRegistry:
+    username: serviceregistry
+    password: 'ead123sr'
+
+
 eureka:
   client:
     service-url:
-      default-zone: 'http://localhost:8761/eureka'
+      defaultZone: 'http://${ead.serviceRegistry.username}:${ead.serviceRegistry.password}@localhost:8761/eureka'
   instance:
     hostname: localhost
 
